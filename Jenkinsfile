@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         gradle 'Gradle'  // Ensure this matches the name configured in Jenkins
-        jdk 'JDK17'
+        jdk 'JDK'
     }
     stages {
         stage('Checkout') {
@@ -14,10 +14,7 @@ pipeline {
 
        stage('Build') {
             steps {
-                sh '''
-                java -version
-                gradle build
-                '''
+                sh 'gradle build'
             }
         }
 
